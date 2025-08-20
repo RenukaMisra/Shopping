@@ -16,9 +16,13 @@ const Product = () => {
   const [page, setPage] = useState(1);
 
   useEffect(() => {
-    axios.get('https://fakestoreapi.com/products').then((res) => {
-      setListItem(res.data);
-    });
+    axios.get('http://localhost:3000/product/all')
+      .then((res) => {
+        setListItem(res.data.data);
+      })
+      .catch((err) => {
+        console.error("Error fetching products:", err);
+      });
   }, []);
 
   const handleAddClick = () => {
@@ -29,10 +33,36 @@ const Product = () => {
   const handleEditClick = (product) => {
     setEditingProduct(product);
     setEditDrawerOpen(true);
-          
   };
 
-  // Pagination logic
+  const handleDeleteProduct = async (id) => {
+    try {
+      const token = localStorage.getItem('token');
+
+      const response = await axios.delete(`http://localhost:3000/product/delete/${id}`, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+
+      if (response.status === 200) {
+        const updatedList = listItem.filter(item => item._id !== id);
+        setListItem(updatedList);
+
+        const totalPages = Math.ceil(updatedList.length / 8);
+        if (page > totalPages) {
+          setPage(totalPages);
+        }
+
+        toast.success("Deleted successfully");
+      }
+    } catch (error) {
+      console.error("Delete failed:", error);
+      toast.error("Failed to delete product");
+    }
+  };
+
+  
   const getItemsPerPage = (page) => {
     if (page === 3) return 4;
     return 8;
@@ -67,7 +97,12 @@ const Product = () => {
             gap: '20px',
           }}
         >
-          <Cards data={getPaginatedProducts()} onEdit={handleEditClick} setProd={setListItem} />
+         
+          <Cards
+            data={getPaginatedProducts()}
+            onEdit={handleEditClick}
+            onDelete={handleDeleteProduct}
+          />
         </div>
       </Grid>
 
@@ -89,3 +124,5 @@ const Product = () => {
 };
 
 export default Product;
+
+

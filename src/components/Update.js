@@ -1,4 +1,3 @@
-// import * as React from 'react';
 import { alpha, styled } from '@mui/material/styles';
 import InputBase from '@mui/material/InputBase';
 import Box from '@mui/material/Box';
@@ -8,7 +7,6 @@ import Button from '@mui/material/Button';
 import axios from 'axios';
 import { useState, useEffect } from 'react';
 import { toast } from 'react-toastify';
-
 
 const BootstrapInput = styled(InputBase)(({ theme }) => ({
   'label + &': {
@@ -52,33 +50,55 @@ export default function Update({ prod, setProd, setDrawerOpen, productToEdit }) 
     description: ''
   });
 
-  // Fill form with existing product data when Prod changes
   useEffect(() => {
     if (productToEdit) {
       setItem(productToEdit);
     }
   }, [productToEdit]);
+const handleEditButton = () => {
+  const token = localStorage.getItem('token');
 
-  const handleEditButton = () => {
-    axios.put(`https://fakestoreapi.com/products/${item.id}`, item)
-      .then((res) => {
-       console.log(res.data, 'response from API');
+  if (!item._id) {
+    toast.error("Product ID is missing. Cannot update.");
+    return;
+  }
 
-        
-        const updatedList = prod.map(p =>
-          p.id === res.data.id ? res.data : p
-        );
-        setProd(updatedList);
-        setDrawerOpen(false);
-          toast.success("Updated successfully")
-
-      })
-      .catch(err => console.error("Update failed", err));
+  const updatedData = {
+    title: item.title,
+    price: Number(item.price), 
+    description: item.description,
+    category: item.category,
+    image: item.image,
   };
+
+  axios
+    .patch(`http://localhost:3000/product/update/${item._id}`, updatedData, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+        'Content-Type': 'application/json'
+      }
+    })
+    .then((res) => {
+      const updatedProduct = res.data.data;
+
+      const updatedList = prod.map(p =>
+        p._id === updatedProduct._id ? updatedProduct : p
+      );
+
+      setProd(updatedList);
+      setDrawerOpen(false);
+      toast.success("Updated successfully");
+    })
+    .catch((err) => {
+      console.error("Update error:", err.response?.data || err.message);
+      toast.error(err.response?.data?.message || "Update failed");
+    });
+};
+
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-setItem(prev => ({ ...prev, [name]: value }));
+    setItem(prev => ({ ...prev, [name]: value }));
   };
 
   return (
@@ -138,3 +158,4 @@ setItem(prev => ({ ...prev, [name]: value }));
     </Box>
   );
 }
+

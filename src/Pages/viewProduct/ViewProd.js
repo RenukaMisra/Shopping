@@ -12,6 +12,8 @@ import { useParams } from 'react-router-dom';
 import CircularProgress from '@mui/material/CircularProgress';
 import { Link } from 'react-router-dom';
 import Button from '@mui/material/Button';
+import Navbar from '../../components/Navbar';
+import Footer from '../../components/Footer';
 
 
 
@@ -21,17 +23,19 @@ export default function MediaControlCard() {
   const [product, setProduct] = useState([null])
    const { id } = useParams()
 
-  useEffect(() => {
-    axios.get(`https://fakestoreapi.com/products/${id}`).then((res) => {
-      setProduct(res.data);
+useEffect(() => {
+  axios.post('http://localhost:3000/product/view', {
+    product_id: id,
+  })
+    .then((res) => {
+      setProduct(res.data.data);
     })
-      .then((response) => {
-        setProduct(response.data);
-      })
-      .catch((error) => {
-        console.error("Error fetching product:", error);
-      });
-  }, []);
+    .catch((error) => {
+      console.error("Error fetching product:", error);
+    });
+}, [id]);
+
+
 
   console.log(product, 'single product')
 
@@ -41,6 +45,7 @@ export default function MediaControlCard() {
         <CircularProgress />
       </div>
     )
+    
   }
 
   return (

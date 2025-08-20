@@ -1,45 +1,66 @@
-import * as React from 'react';
-import AppBar from '@mui/material/AppBar';
-import Box from '@mui/material/Box';
-import Toolbar from '@mui/material/Toolbar';
-import Typography from '@mui/material/Typography';
-import Button from '@mui/material/Button';
-import IconButton from '@mui/material/IconButton';
-import MenuIcon from '@mui/icons-material/Menu';
-import { Link } from 'react-router-dom';
-import { useAuth } from '../Context/AuthProvider';
+import { AppBar, Toolbar, Typography, IconButton, Button, Badge } from "@mui/material";
+import ShoppingCartIcon from "@mui/icons-material/ShoppingCart";
+import { Link, useNavigate } from "react-router-dom";
+import { useAuth } from "../Context/AuthProvider";
+import { useCart } from "../Context/CartProvider";   
 
-export default function ButtonAppBar() {
+function Navbar() {
+  const { user, logout } = useAuth(); 
+  const { cart } = useCart();         
+  const navigate = useNavigate();
 
-  const { logout } = useAuth()
-
+  const handleLogout = () => {
+    logout();
+    navigate("/");
+  };
 
   return (
-    <Box sx={{ flexGrow: 1 }}>
-      <AppBar position="static">
-        <Toolbar>
-          <IconButton
-            size="large"
-            edge="start"
-            color="inherit"
-            aria-label="menu"
-            sx={{ mr: 2 }}
-          >
-            <MenuIcon />
-          </IconButton>
-          <Typography variant="h6" component="div" sx={{ flexGrow: 1 }}>
-            Home
-          </Typography>
-          {/* <Link to="/login"> */}
-          <Button color="white" onClick={logout}>Logout</Button>
-          {/* </Link> */}
-        </Toolbar>
-      </AppBar>
-    </Box>
+    <AppBar position="static">
+      <Toolbar style={{ display: "flex", justifyContent: "space-between" }}>
+        
+      
+        <Typography
+          variant="h6"
+          component={Link}
+          to="/"
+          style={{ textDecoration: "none", color: "white" }}
+        >
+          My Store
+        </Typography>
+
+       
+        <div>
+          {user ? (
+            <>
+             
+              <IconButton
+                component={Link}
+                to="/cart"
+                style={{ color: "white" }}
+              >
+                <Badge badgeContent={cart.length} color="error">
+                  <ShoppingCartIcon />
+                </Badge>
+              </IconButton>
+
+           
+              <Button
+                color="inherit"
+                onClick={handleLogout}
+                style={{ marginLeft: "10px" }}
+              >
+                Logout
+              </Button>
+            </>
+          ) : (
+            <Button color="inherit" component={Link} to="/">
+              Login
+            </Button>
+          )}
+        </div>
+      </Toolbar>
+    </AppBar>
   );
 }
 
-
-
-
-
+export default Navbar;
