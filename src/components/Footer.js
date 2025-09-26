@@ -1,3 +1,41 @@
+// import * as React from 'react';
+// import BottomNavigation from '@mui/material/BottomNavigation';
+// import BottomNavigationAction from '@mui/material/BottomNavigationAction';
+// import FolderIcon from '@mui/icons-material/Folder';
+// import RestoreIcon from '@mui/icons-material/Restore';
+// import FavoriteIcon from '@mui/icons-material/Favorite';
+// import LocationOnIcon from '@mui/icons-material/LocationOn';
+
+// export default function LabelBottomNavigation() {
+//   const [value, setValue] = React.useState('recents');
+
+//   const handleChange = (event, newValue) => {
+//     setValue(newValue);
+//   };
+
+//   return (
+//     <BottomNavigation sx={{ height: 300 }} value={value} onChange={handleChange}>
+//       <BottomNavigationAction
+//         label="Recents"
+//         value="recents"
+//         icon={<RestoreIcon />}
+//       />
+//       <BottomNavigationAction
+//         label="Favorites"
+//         value="favorites"
+//         icon={<FavoriteIcon />}
+//       />
+//       <BottomNavigationAction
+//         label="Nearby"
+//         value="nearby"
+//         icon={<LocationOnIcon />}
+//       />
+//       <BottomNavigationAction label="Folder" value="folder" icon={<FolderIcon />} />
+//     </BottomNavigation>
+//   );
+// }
+
+
 import * as React from 'react';
 import BottomNavigation from '@mui/material/BottomNavigation';
 import BottomNavigationAction from '@mui/material/BottomNavigationAction';
@@ -14,7 +52,16 @@ export default function LabelBottomNavigation() {
   };
 
   return (
-    <BottomNavigation sx={{ height: 300 }} value={value} onChange={handleChange}>
+    <BottomNavigation
+      sx={{
+        height: 60,
+        backgroundColor: '#1976d2', // footer background color
+        color: 'white',             // text/icon color
+      }}
+      value={value}
+      onChange={handleChange}
+      showLabels
+    >
       <BottomNavigationAction
         label="Recents"
         value="recents"
@@ -30,7 +77,11 @@ export default function LabelBottomNavigation() {
         value="nearby"
         icon={<LocationOnIcon />}
       />
-      <BottomNavigationAction label="Folder" value="folder" icon={<FolderIcon />} />
+      <BottomNavigationAction
+        label="Folder"
+        value="folder"
+        icon={<FolderIcon />}
+      />
     </BottomNavigation>
   );
 }

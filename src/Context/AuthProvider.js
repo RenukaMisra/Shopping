@@ -24,7 +24,7 @@ const AuthProvider = ({ children }) => {
 
   const login = async (email, password) => {
     try {
-      const res = await axios.post("http://localhost:3000/user/login", {
+      const res = await axios.post("http://localhost:5000/user/login", {
         email,
         password,
       });

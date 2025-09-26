@@ -16,7 +16,7 @@ const Product = () => {
   const [page, setPage] = useState(1);
 
   useEffect(() => {
-    axios.get('http://localhost:3000/product/all')
+    axios.get('http://localhost:5000/product/all')
       .then((res) => {
         setListItem(res.data.data);
       })
@@ -39,7 +39,7 @@ const Product = () => {
     try {
       const token = localStorage.getItem('token');
 
-      const response = await axios.delete(`http://localhost:3000/product/delete/${id}`, {
+      const response = await axios.delete(`http://localhost:5000/product/delete/${id}`, {
         headers: {
           Authorization: `Bearer ${token}`,
         },

@@ -167,7 +167,7 @@ export default function AddForm({ prod, setProd, setDrawerOpen }) {
     try {
       const token = localStorage.getItem("token");
 
-      const response = await axios.post("http://localhost:3000/product/add", formData, {
+      const response = await axios.post("http://localhost:5000/product/add", formData, {
         headers: {
           Authorization: `Bearer ${token}`,
           "Content-Type": "multipart/form-data",

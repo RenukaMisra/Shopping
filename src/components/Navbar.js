@@ -25,7 +25,7 @@ function Navbar() {
           to="/"
           style={{ textDecoration: "none", color: "white" }}
         >
-          My Store
+          TechZone
         </Typography>
 
        
